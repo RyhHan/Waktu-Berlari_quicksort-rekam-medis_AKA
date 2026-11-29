@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Sort Rekam Medis: Iteratif vs Rekursif</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="badge">Tugas Besar AKA &middot; Topik 92</span>
+  <h1>Quick Sort rekam medis</h1>
+  <p>Bandingkan running time Quick Sort iteratif dan rekursif saat mengurutkan data pasien berdasarkan usia.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="card controls" aria-label="Pengaturan uji">
+    <div class="field full">
+      <span class="lbl">Algoritma</span>
+      <div class="seg" role="radiogroup" aria-label="Algoritma">
+        <input type="radio" id="a-both" name="algo" value="both" checked><label for="a-both">Keduanya</label>
+        <input type="radio" id="a-it" name="algo" value="it"><label for="a-it">Iteratif</label>
+        <input type="radio" id="a-re" name="algo" value="re"><label for="a-re">Rekursif</label>
+      </div>
+    </div>
+    <div class="field wide">
+      <label class="lbl" for="sizes">Ukuran data (n)</label>
+      <input type="text" id="sizes" value="1, 10, 100, 500, 1000, 2000, 5000, 10000">
+    </div>
+    <div class="field">
+      <label class="lbl" for="scen">Skenario data</label>
+      <select id="scen">
+        <option value="rand">Acak</option>
+        <option value="sorted">Sudah terurut</option>
+        <option value="near">Hampir terurut</option>
+        <option value="rev">Terurut terbalik</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="pivot">Pivot</label>
+      <select id="pivot">
+        <option value="last">Elemen terakhir</option>
+        <option value="med">Median dari tiga</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="reps">Pengulangan</label>
+      <input type="text" id="reps" value="5" inputmode="numeric">
+    </div>
+    <div class="field wide">
+      <label class="lbl" for="csv">Dataset (opsional)</label>
+      <input type="file" id="csv" accept=".csv">
+    </div>
+    <p class="hint full">Unggah healthcare_dataset.csv dari Kaggle untuk memakai kolom Age. Tanpa file, aplikasi membuat usia acak 13 sampai 89.</p>
+    <div class="actions full">
+      <button id="run" class="primary">Jalankan pengujian</button>
+      <button id="dl" class="ghost" disabled>Unduh hasil (CSV)</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Grafik">
+    <div class="cardhead">
+      <h2 id="ctitle">Grafik running time</h2>
+      <label class="check"><input type="checkbox" id="log"> Skala log</label>
+    </div>
+    <canvas id="chart" aria-label="Grafik running time iteratif dan rekursif"></canvas>
+  </section>
+
+  <section class="card" aria-label="Tabel hasil">
+    <h2>Tabel running time (ms)</h2>
+    <div id="tbl" class="scroll"><p class="empty">Jalankan pengujian untuk melihat hasilnya.</p></div>
+  </section>
+</main>
+
+<script src="js/sorting.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
