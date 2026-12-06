@@ -8,9 +8,9 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <span class="badge">Tugas Besar AKA &middot; Topik 92</span>
-  <h1>Quick Sort rekam medis</h1>
-  <p>Bandingkan running time Quick Sort iteratif dan rekursif saat mengurutkan data pasien berdasarkan usia.</p>
+  <span class="badge">Tugas Besar AKA &middot; Topik 92 &middot; Domain Kesehatan</span>
+  <h1>Quick Sort rekam medis pasien</h1>
+  <p>Analisis perbandingan kompleksitas dan running time Quick Sort iteratif (stack eksplisit) dan rekursif untuk mengurutkan data rekam medis pasien berdasarkan usia (<code>Age</code>).</p>
 </div></header>
 
 <main class="wrap">
@@ -19,7 +19,7 @@
       <span class="lbl">Algoritma</span>
       <div class="seg" role="radiogroup" aria-label="Algoritma">
         <input type="radio" id="a-both" name="algo" value="both" checked><label for="a-both">Keduanya</label>
-        <input type="radio" id="a-it" name="algo" value="it"><label for="a-it">Iteratif</label>
+        <input type="radio" id="a-it" name="algo" value="it"><label for="a-it">Iteratif (Stack)</label>
         <input type="radio" id="a-re" name="algo" value="re"><label for="a-re">Rekursif</label>
       </div>
     </div>
@@ -30,17 +30,24 @@
     <div class="field">
       <label class="lbl" for="scen">Skenario data</label>
       <select id="scen">
-        <option value="rand">Acak</option>
+        <option value="rand">Acak (Rata-rata)</option>
         <option value="sorted">Sudah terurut</option>
         <option value="near">Hampir terurut</option>
         <option value="rev">Terurut terbalik</option>
       </select>
     </div>
     <div class="field">
-      <label class="lbl" for="pivot">Pivot</label>
+      <label class="lbl" for="pivot">Strategi pivot</label>
       <select id="pivot">
         <option value="last">Elemen terakhir</option>
         <option value="med">Median dari tiga</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="keymode">Kunci pengurutan</label>
+      <select id="keymode">
+        <option value="age">Usia pasien (Age)</option>
+        <option value="unique">Usia + ID (uji worst-case O(n²))</option>
       </select>
     </div>
     <div class="field">
@@ -48,10 +55,10 @@
       <input type="text" id="reps" value="5" inputmode="numeric">
     </div>
     <div class="field wide">
-      <label class="lbl" for="csv">Dataset (opsional)</label>
+      <label class="lbl" for="csv">Dataset Kaggle (<code>healthcare_dataset.csv</code>)</label>
       <input type="file" id="csv" accept=".csv">
     </div>
-    <p class="hint full">Unggah healthcare_dataset.csv dari Kaggle untuk memakai kolom Age. Tanpa file, aplikasi membuat usia acak 13 sampai 89.</p>
+    <p id="csv-info" class="hint full">Sumber data aktif: <strong>Data sintetis (usia 13–89)</strong>. Unggah <code>healthcare_dataset.csv</code> untuk memakai data rekam medis pasien Kaggle.</p>
     <div class="actions full">
       <button id="run" class="primary">Jalankan pengujian</button>
       <button id="dl" class="ghost" disabled>Unduh hasil (CSV)</button>
@@ -61,15 +68,21 @@
 
   <section class="card" aria-label="Grafik">
     <div class="cardhead">
-      <h2 id="ctitle">Grafik running time</h2>
-      <label class="check"><input type="checkbox" id="log"> Skala log</label>
+      <h2 id="ctitle">Grafik perbandingan running time</h2>
+      <label class="check"><input type="checkbox" id="log"> Skala log (sumbu Y)</label>
     </div>
     <canvas id="chart" aria-label="Grafik running time iteratif dan rekursif"></canvas>
   </section>
 
   <section class="card" aria-label="Tabel hasil">
-    <h2>Tabel running time (ms)</h2>
-    <div id="tbl" class="scroll"><p class="empty">Jalankan pengujian untuk melihat hasilnya.</p></div>
+    <h2>Tabel perbandingan running time (ms)</h2>
+    <div id="summary" class="summary" hidden></div>
+    <div id="tbl" class="scroll"><p class="empty">Jalankan pengujian untuk melihat tabel perbandingan running time.</p></div>
+  </section>
+
+  <section class="card" aria-label="Pratinjau data terurut">
+    <h2>Pratinjau hasil pengurutan rekam medis</h2>
+    <div id="preview" class="scroll"><p class="empty">Sampel 10 rekam medis pasien terurut (berdasarkan usia) akan tampil di sini setelah pengujian.</p></div>
   </section>
 </main>
 

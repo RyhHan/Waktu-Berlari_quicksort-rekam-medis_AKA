@@ -1,44 +1,64 @@
-// Quick Sort dengan kunci usia (age). Partisi Lomuto.
+// Quick Sort dengan kunci usia pasien (Age) menggunakan partisi Lomuto.
 function swap(a, i, j) { var t = a[i]; a[i] = a[j]; a[j] = t; }
 
-function partition(a, lo, hi, mode) {
+function cmpRec(x, y, unique) {
+  if (x.age !== y.age) return x.age - y.age;
+  return unique ? x.id - y.id : 0;
+}
+
+function partition(a, lo, hi, mode, unique) {
   if (mode === "med") { // median dari tiga, median dipindah ke posisi hi
     var m = (lo + hi) >> 1;
-    if (a[m].age < a[lo].age) swap(a, m, lo);
-    if (a[hi].age < a[lo].age) swap(a, hi, lo);
-    if (a[hi].age < a[m].age) swap(a, hi, m);
+    if (cmpRec(a[m], a[lo], unique) < 0) swap(a, m, lo);
+    if (cmpRec(a[hi], a[lo], unique) < 0) swap(a, hi, lo);
+    if (cmpRec(a[hi], a[m], unique) < 0) swap(a, hi, m);
     swap(a, m, hi);
   }
-  var p = a[hi].age, i = lo - 1;
+  var pivot = a[hi], pAge = pivot.age, pId = pivot.id, i = lo - 1, tmp;
   for (var j = lo; j < hi; j++) {
-    if (a[j].age < p) { i++; swap(a, i, j); }
+    var cur = a[j];
+    if (cur.age < pAge || (unique && cur.age === pAge && cur.id < pId)) {
+      i++;
+      if (i !== j) { tmp = a[i]; a[i] = cur; a[j] = tmp; }
+    }
   }
-  swap(a, i + 1, hi);
+  if (i + 1 !== hi) { tmp = a[i + 1]; a[i + 1] = a[hi]; a[hi] = tmp; }
   return i + 1;
 }
 
 // Versi rekursif
-function qsRec(a, lo, hi, mode) {
+function qsRec(a, lo, hi, mode, unique) {
   if (lo < hi) {
-    var p = partition(a, lo, hi, mode);
-    qsRec(a, lo, p - 1, mode);
-    qsRec(a, p + 1, hi, mode);
+    var p = partition(a, lo, hi, mode, unique);
+    qsRec(a, lo, p - 1, mode, unique);
+    qsRec(a, p + 1, hi, mode, unique);
   }
 }
 
-// Versi iteratif dengan stack eksplisit
-function qsIter(a, lo, hi, mode) {
+// Versi iteratif dengan stack eksplisit (push partisi lebih besar dulu agar kedalaman stack O(log n))
+function qsIter(a, lo, hi, mode, unique) {
   var st = [lo, hi];
   while (st.length) {
-    hi = st.pop(); lo = st.pop();
+    hi = st.pop();
+    lo = st.pop();
     if (lo < hi) {
-      var p = partition(a, lo, hi, mode);
-      st.push(lo, p - 1, p + 1, hi);
+      var p = partition(a, lo, hi, mode, unique);
+      var leftLen = p - 1 - lo;
+      var rightLen = hi - (p + 1);
+      if (leftLen > rightLen) {
+        if (lo < p - 1) st.push(lo, p - 1);
+        if (p + 1 < hi) st.push(p + 1, hi);
+      } else {
+        if (p + 1 < hi) st.push(p + 1, hi);
+        if (lo < p - 1) st.push(lo, p - 1);
+      }
     }
   }
 }
 
-function isSorted(a) {
-  for (var i = 1; i < a.length; i++) if (a[i - 1].age > a[i].age) return false;
+function isSorted(a, unique) {
+  for (var i = 1; i < a.length; i++) {
+    if (cmpRec(a[i - 1], a[i], unique) > 0) return false;
+  }
   return true;
 }
